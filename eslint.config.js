@@ -14,6 +14,11 @@ module.exports = defineConfig( [
 
 		// Cypress binary cache
 		'cypress/.cache/',
+
+		// Language files written automatically by TranslateWiki
+		'**/i18n/**/*.json',
+		'!**/i18n/**/en.json',
+		'!**/i18n/**/qqq.json',
 	] ),
 
 	{
