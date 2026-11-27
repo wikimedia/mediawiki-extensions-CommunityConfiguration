@@ -1,8 +1,6 @@
-'use strict';
-
 const { mount } = require( '@vue/test-utils' );
 const { ref, reactive } = require( 'vue' );
-const MultiselectEnumControl = require( './MultiselectEnumControl.vue' );
+const MultiselectEnumControl = ( await import( './MultiselectEnumControl.vue' ) ).default;
 
 function getMountOptions( multiselectSubSchema, data ) {
 	const uischema = {
@@ -51,7 +49,10 @@ describe( 'MultiSelectEnumControl', () => {
 			default: [],
 		};
 		const data = reactive( {} );
-		const wrapper = mount( MultiselectEnumControl, getMountOptions( subSchema, data ) );
+		const wrapper = mount( MultiselectEnumControl, {
+			...getMountOptions( subSchema, data ),
+			attachTo: document.body,
+		} );
 		const inputEl = wrapper.get( 'input' );
 
 		await inputEl.trigger( 'click' );
@@ -62,6 +63,7 @@ describe( 'MultiSelectEnumControl', () => {
 		await inputEl.trigger( 'keydown.Enter' );
 
 		expect( data ).toStrictEqual( { MultiselectEnumFieldName: [ 'two' ] } );
+		wrapper.unmount();
 	} );
 
 	describe( 'client validation errors', () => {

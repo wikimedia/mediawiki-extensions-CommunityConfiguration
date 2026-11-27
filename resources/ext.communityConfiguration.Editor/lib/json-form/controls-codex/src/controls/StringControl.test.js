@@ -1,8 +1,6 @@
-'use strict';
-
 const { mount } = require( '@vue/test-utils' );
 const { ref, reactive } = require( 'vue' );
-const StringControl = require( './StringControl.vue' );
+const StringControl = ( await import( './StringControl.vue' ) ).default;
 
 function getMountOptions( min, max, data ) {
 	const uischema = {

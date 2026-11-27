@@ -1,15 +1,16 @@
-'use strict';
 const { mount } = require( '@vue/test-utils' );
-const NamespacesControl = require( './NamespacesControl.vue' );
+const NamespacesControl = ( await import( './NamespacesControl.vue' ) ).default;
 const { ref, reactive } = require( 'vue' );
 
 // TODO: DRY this up, it is repeated in multiple tests.
-const mwMessageFake = jest.fn( ( textReturnValue ) => ( {
-	exists: jest.fn( () => true ),
-	text: jest.fn( () => textReturnValue ),
-} ) );
+function mwMessageFake( textReturnValue ) {
+	return {
+		exists: vi.fn( () => true ),
+		text: vi.fn( () => textReturnValue ),
+	};
+}
 
-jest.useFakeTimers();
+vi.useFakeTimers();
 describe( 'NamespacesControl', () => {
 	const schema = {
 		type: 'object',
@@ -65,11 +66,11 @@ describe( 'NamespacesControl', () => {
 			},
 		} );
 
-		jest.runAllTimers();
+		vi.runAllTimers();
 
 		await wrapper.get( 'input' ).setValue( userInput );
 
-		jest.advanceTimersByTime( 300 );
+		vi.advanceTimersByTime( 300 );
 
 		await wrapper.vm.onInput( userInput );
 		await wrapper.vm.onNamespacesUpdated( [ 1 ] );
@@ -120,12 +121,12 @@ describe( 'NamespacesControl', () => {
 			},
 		} );
 
-		jest.runAllTimers();
+		vi.runAllTimers();
 
 		userInput = 'Talq';
 		await wrapper.get( 'input' ).setValue( userInput );
 
-		jest.advanceTimersByTime( 300 );
+		vi.advanceTimersByTime( 300 );
 
 		// Types non-existent namespace
 		await wrapper.vm.onInput( userInput );
@@ -134,7 +135,7 @@ describe( 'NamespacesControl', () => {
 
 		userInput = 'Talk';
 		await wrapper.get( 'input' ).setValue( userInput );
-		jest.advanceTimersByTime( 300 );
+		vi.advanceTimersByTime( 300 );
 
 		// Types existent namespace
 		await wrapper.vm.onInput( userInput );
@@ -237,19 +238,19 @@ describe( 'NamespacesControl', () => {
 				},
 			} );
 
-			jest.runAllTimers();
+			vi.runAllTimers();
 
 			expect( reactiveData.GEHelpPanelExcludedNamespaces ).toEqual( [ ] );
 
 			await wrapper.get( 'input' ).setValue( 'User' );
 
-			jest.advanceTimersByTime( 300 );
+			vi.advanceTimersByTime( 300 );
 			await wrapper.vm.onInput( 'User' );
 			await wrapper.vm.onNamespacesUpdated( [ 3 ] );
 
 			await wrapper.get( 'input' ).setValue( '(Main)' );
 
-			jest.advanceTimersByTime( 300 );
+			vi.advanceTimersByTime( 300 );
 			await wrapper.vm.onInput( '(Main)' );
 			await wrapper.vm.onNamespacesUpdated( [ 3, 0 ] );
 

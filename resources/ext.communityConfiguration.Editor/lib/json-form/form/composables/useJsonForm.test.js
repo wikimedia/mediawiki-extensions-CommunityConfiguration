@@ -1,5 +1,3 @@
-'use strict';
-
 const {
 	useJsonFormArrayControl,
 	useJsonFormControl,
@@ -99,9 +97,12 @@ describe( 'useJsonFormControl', () => {
 describe( 'useJsonFormArrayControl', () => {
 	beforeAll( () => {
 		global.mw.messages = [];
-		global.mw.Message = jest.fn( ( messages, key ) => ( {
-			exists: jest.fn( () => messages.includes( key ) ),
-		} ) );
+		function mwMessageMock( messages, key ) {
+			return {
+				exists: vi.fn( () => messages.includes( key ) ),
+			};
+		}
+		global.mw.Message = mwMessageMock;
 	} );
 
 	describe( 'otherAttributes', () => {

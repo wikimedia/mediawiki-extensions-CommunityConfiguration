@@ -1,13 +1,14 @@
-'use strict';
 const { mount } = require( '@vue/test-utils' );
 const { ref } = require( 'vue' );
 
-const mwMessageFake = jest.fn( ( textReturnValue ) => ( {
-	exists: jest.fn( () => true ),
-	text: jest.fn( () => textReturnValue ),
-} ) );
+function mwMessageFake( textReturnValue ) {
+	return {
+		exists: vi.fn( () => true ),
+		text: vi.fn( () => textReturnValue ),
+	};
+}
 
-const EnumControl = require( './EnumControl.vue' );
+const EnumControl = ( await import( './EnumControl.vue' ) ).default;
 const { CdxRadio, CdxField } = require( '@wikimedia/codex' );
 
 const EnumFieldName = 'TestElementSelector';

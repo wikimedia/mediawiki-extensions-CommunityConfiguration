@@ -1,15 +1,16 @@
-'use strict';
 const { mount } = require( '@vue/test-utils' );
-const PageTitlesControl = require( './PageTitlesControl.vue' );
+const PageTitlesControl = ( await import( './PageTitlesControl.vue' ) ).default;
 const { ref, reactive } = require( 'vue' );
 
 // TODO: DRY this up, it is repeated in multiple tests.
-const mwMessageFake = jest.fn( ( textReturnValue ) => ( {
-	exists: jest.fn( () => true ),
-	text: jest.fn( () => textReturnValue ),
-} ) );
+function mwMessageFake( textReturnValue ) {
+	return {
+		exists: vi.fn( () => true ),
+		text: vi.fn( () => textReturnValue ),
+	};
+}
 
-jest.useFakeTimers();
+vi.useFakeTimers();
 describe( 'PageTitlesControl', () => {
 	const userInput = 'sturdy potato';
 	const schema = {
@@ -61,13 +62,13 @@ describe( 'PageTitlesControl', () => {
 			},
 		} );
 
-		jest.runAllTimers();
+		vi.runAllTimers();
 
 		// set user input
 		await wrapper.get( 'input' ).setValue( userInput );
 		await wrapper.get( 'input' ).trigger( 'keyup', { key: ' ' } );
 
-		jest.advanceTimersByTime( 300 );
+		vi.advanceTimersByTime( 300 );
 
 		const updatedTitles = initialTemplateTitles.concat( [ userInput ] );
 		await wrapper.vm.onTitlesUpdated( updatedTitles );
@@ -107,13 +108,13 @@ describe( 'PageTitlesControl', () => {
 			},
 		} );
 
-		jest.runAllTimers();
+		vi.runAllTimers();
 
 		// set user input
 		await wrapper.get( 'input' ).setValue( userInput );
 		await wrapper.get( 'input' ).trigger( 'keyup', { key: ' ' } );
 
-		jest.advanceTimersByTime( 300 );
+		vi.advanceTimersByTime( 300 );
 
 		const updatedTitles = initialTemplateTitles.concat( [ userInput ] );
 		await wrapper.vm.onTitlesUpdated( updatedTitles );

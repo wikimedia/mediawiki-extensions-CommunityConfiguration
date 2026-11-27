@@ -1,5 +1,4 @@
-'use strict';
-const { MwForeignApi } = require( './api.js' );
+const { MwForeignApi } = await import( './api.js' );
 
 describe( 'MwForeignApi searchCommons', () => {
 	it( 'handle missing API URL error', async () => {
@@ -9,7 +8,7 @@ describe( 'MwForeignApi searchCommons', () => {
 			}
 		}
 		mw.ForeignApi = FakeApi;
-		mw.errorLogger = { logError: jest.fn() };
+		mw.errorLogger = { logError: vi.fn() };
 
 		expect( MwForeignApi ).toThrow( '[MwForeignApi] Invalid param baseUrl' );
 		expect( mw.errorLogger.logError ).toHaveBeenCalledTimes( 1 );
@@ -20,9 +19,9 @@ describe( 'MwForeignApi searchCommons', () => {
 				return Promise.reject( 'Some error' );
 			}
 		}
-		mw.config.get = jest.fn().mockReturnValueOnce( 'some.url' );
+		mw.config.get = vi.fn().mockReturnValueOnce( 'some.url' );
 		mw.ForeignApi = FakeApi;
-		mw.errorLogger = { logError: jest.fn() };
+		mw.errorLogger = { logError: vi.fn() };
 
 		await expect( new MwForeignApi( 'http://some.url' ).searchCommonsFiles( 'input', 0 ) ).rejects.toThrow(
 			'Some error',

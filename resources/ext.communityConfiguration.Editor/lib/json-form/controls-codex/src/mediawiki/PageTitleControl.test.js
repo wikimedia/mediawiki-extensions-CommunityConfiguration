@@ -1,15 +1,16 @@
-'use strict';
 const { mount } = require( '@vue/test-utils' );
-const PageTitleControl = require( './PageTitleControl.vue' );
+const PageTitleControl = ( await import( './PageTitleControl.vue' ) ).default;
 const { ref, reactive } = require( 'vue' );
 
-// TODO: move to jest.setup.js
-const mwMessageFake = jest.fn( ( textReturnValue ) => ( {
-	exists: jest.fn( () => true ),
-	text: jest.fn( () => textReturnValue ),
-} ) );
+// TODO: move to vitest.setup.js
+function mwMessageFake( textReturnValue ) {
+	return {
+		exists: vi.fn( () => true ),
+		text: vi.fn( () => textReturnValue ),
+	};
+}
 
-jest.useFakeTimers();
+vi.useFakeTimers();
 describe( 'PageTitleControl', () => {
 	it( 'preserves empty string input', async () => {
 		const initialValue = 'initial value';
@@ -65,7 +66,7 @@ describe( 'PageTitleControl', () => {
 				...global.getGlobalMediaWikiMountingOptions( { jsonform } ),
 			},
 		} );
-		jest.runAllTimers();
+		vi.runAllTimers();
 
 		// initial value should now be set via v-model:input-value
 		expect( wrapper.get( 'input' ).element.value ).toBe( initialValue );
@@ -74,7 +75,7 @@ describe( 'PageTitleControl', () => {
 		await wrapper.get( 'input' ).trigger( 'input', '' );
 
 		// Advance timers by the debounce time (300ms)
-		jest.advanceTimersByTime( 300 );
+		vi.advanceTimersByTime( 300 );
 
 		expect( reactiveData[ fieldName ] ).toBe( '' );
 	} );
@@ -127,7 +128,7 @@ describe( 'PageTitleControl', () => {
 			},
 		} );
 
-		jest.runAllTimers();
+		vi.runAllTimers();
 
 		// initial value should now be set via v-model:input-value
 		expect( wrapper.get( 'input' ).element.value ).toBe( initialValue );
@@ -135,7 +136,7 @@ describe( 'PageTitleControl', () => {
 		await wrapper.get( 'input' ).setValue( userInput );
 		await wrapper.get( 'input' ).trigger( 'input' );
 
-		jest.advanceTimersByTime( 300 );
+		vi.advanceTimersByTime( 300 );
 
 		expect( reactiveData[ fieldName ] ).toBe( userInput );
 		// check if input value is updated
@@ -198,13 +199,13 @@ describe( 'PageTitleControl', () => {
 			},
 		} );
 
-		jest.runAllTimers();
+		vi.runAllTimers();
 
 		// typing into the input
 		await wrapper.get( 'input' ).setValue( selectedValue );
 		await wrapper.get( 'input' ).trigger( 'input' );
 
-		jest.advanceTimersByTime( 300 );
+		vi.advanceTimersByTime( 300 );
 
 		// selecting an item from the menu
 		await wrapper.vm.onSelectionChange( selectedValue );

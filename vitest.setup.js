@@ -1,28 +1,51 @@
-/* global jest:false */
+/* global vi:false */
 'use strict';
 
+import failOnConsole from 'vitest-fail-on-console';
+
+failOnConsole();
+
+const Module = require( 'module' );
+const originalRequire = Module.prototype.require;
+const virtualModules = new Map();
+
+const originalDoMock = vi.doMock;
+vi.doMock = function ( id, factory, options ) {
+	if ( typeof factory === 'function' ) {
+		virtualModules.set( id, factory() );
+	}
+	return originalDoMock.call( vi, id, factory, options );
+};
+
+Module.prototype.require = function ( id ) {
+	if ( virtualModules.has( id ) ) {
+		return virtualModules.get( id );
+	}
+	return originalRequire.apply( this, arguments );
+};
+
 function MWMessageMock() {}
-MWMessageMock.prototype.exists = jest.fn();
+MWMessageMock.prototype.exists = vi.fn();
 
 // Mock MW object
 const mw = {
 	log: {
-		error: jest.fn(),
-		warn: jest.fn(),
+		error: vi.fn(),
+		warn: vi.fn(),
 	},
 	config: {
-		get: jest.fn(),
+		get: vi.fn(),
 	},
 	loader: {
-		using: jest.fn().mockResolvedValue( undefined ),
+		using: vi.fn().mockResolvedValue( undefined ),
 	},
 	Message: MWMessageMock,
 	user: {
-		getId: jest.fn(),
-		getName: jest.fn(),
-		isAnon: jest.fn().mockReturnValue( true ),
+		getId: vi.fn(),
+		getName: vi.fn(),
+		isAnon: vi.fn().mockReturnValue( true ),
 		options: {
-			get: jest.fn(),
+			get: vi.fn(),
 		},
 	},
 };
@@ -75,17 +98,17 @@ global.getGlobalMediaWikiMountingOptions = function ( provide = {}, directives =
 			...directives,
 		},
 		mocks: {
-			$i18n: jest.fn( ( key, ...params ) => ( {
+			$i18n: vi.fn( ( key, ...params ) => ( {
 				text: () => fakeMessageRendering( key, ...params ),
 				toString: () => fakeMessageRendering( key, ...params ),
 			} ) ),
 			...mocks,
 		},
 		provide: {
-			i18n: jest.fn( ( key, ...params ) => ( {
+			i18n: vi.fn( ( key, ...params ) => ( {
 				text: () => fakeMessageRendering( key, ...params ),
 				toString: () => fakeMessageRendering( key, ...params ),
-				exists: jest.fn( () => true ),
+				exists: vi.fn( () => true ),
 			} ) ),
 			...provide,
 		},
@@ -105,7 +128,7 @@ global.getGlobalAppMountingOptions = function ( provide = {}, directives = {}, m
 			EDITOR_FORM_CONFIG: {},
 			CAN_EDIT: true,
 			WRITING_REPOSITORY: {
-				writeConfigurationData: jest.fn(),
+				writeConfigurationData: vi.fn(),
 			},
 			...provide,
 		},

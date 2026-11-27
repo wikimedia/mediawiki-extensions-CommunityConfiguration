@@ -1,13 +1,14 @@
-'use strict';
 const { mount } = require( '@vue/test-utils' );
 const { ref } = require( 'vue' );
 
-const mwMessageFake = jest.fn( ( textReturnValue ) => ( {
-	exists: jest.fn( () => true ),
-	text: jest.fn( () => textReturnValue ),
-} ) );
+function mwMessageFake( textReturnValue ) {
+	return {
+		exists: vi.fn( () => true ),
+		text: vi.fn( () => textReturnValue ),
+	};
+}
 
-const BooleanControl = require( './BooleanControl.vue' );
+const BooleanControl = ( await import( './BooleanControl.vue' ) ).default;
 const { CdxCheckbox, CdxField } = require( '@wikimedia/codex' );
 
 describe( 'BooleanControl', () => {

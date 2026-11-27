@@ -1,7 +1,5 @@
-'use strict';
-
-const { mount } = require( '@vue/test-utils' );
-const ClientErrorMessage = require( './ClientErrorMessage.vue' );
+import { mount } from '@vue/test-utils';
+import ClientErrorMessage from './ClientErrorMessage.vue';
 
 describe( 'ClientErrorMessage', () => {
 	it( 'matches snapshot', () => {

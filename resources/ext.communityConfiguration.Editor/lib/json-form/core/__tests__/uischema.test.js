@@ -1,4 +1,3 @@
-'use strict';
 const { buildUISchema } = require( '../uischema.js' );
 const testJsonSchema = require( './test-json-schema.json' );
 const editorConfig = {
@@ -44,11 +43,14 @@ describe( 'UISchema', () => {
 			'testenvironment-someprovider-examplearray-item-label',
 			'testenvironment-someprovider-exampleobject-label',
 		];
-		global.mw.Message = jest.fn( ( messages, key ) => ( {
-			exists: jest.fn( () => messages.includes( key ) ),
-			text: jest.fn( () => key ),
-			parse: jest.fn( () => key ),
-		} ) );
+		function mwMessageMock( messages, key ) {
+			return {
+				exists: vi.fn( () => messages.includes( key ) ),
+				text: vi.fn( () => key ),
+				parse: vi.fn( () => key ),
+			};
+		}
+		global.mw.Message = mwMessageMock;
 	} );
 
 	it( 'should produce a UI schema given a Json schema', () => {

@@ -1,13 +1,14 @@
-'use strict';
 // This mounts App rather than JsonForm, so that the test follows the same path as the editor:
 // init.js provides UI_SCHEMA and CUSTOM_RENDERERS, App passes them on, and DispatchRenderer
 // selects the control. Passing renderers straight to JsonForm as a prop would not do, because
 // vue-test-utils holds the props of the component under test in a reactive object, and Vue warns
 // about a component inside one.
-jest.mock( './icons.json', () => ( {
+vi.mock( './icons.json', () => ( {
 	cdxIconLinkExternal: 'link external',
 } ), { virtual: true } );
-jest.mock( '../lib/icons.json', () => ( {} ), { virtual: true } );
+vi.mock( '../lib/icons.json', () => ( {
+	cdxIconInfoFilled: 'cdxIconInfoFilled',
+} ), { virtual: true } );
 
 const { mount } = require( '@vue/test-utils' );
 
@@ -19,15 +20,18 @@ global.mw.config.get.mockImplementation( ( key ) => {
 			return null;
 	}
 } );
-global.mw.Message = jest.fn( ( messages, key ) => ( {
-	exists: jest.fn( () => true ),
-	text: jest.fn( () => key ),
-	parse: jest.fn( () => key ),
-} ) );
+function mwMessageMock( messages, key ) {
+	return {
+		exists: vi.fn( () => true ),
+		text: vi.fn( () => key ),
+		parse: vi.fn( () => key ),
+	};
+}
+global.mw.Message = mwMessageMock;
 
-const App = require( './App.vue' );
-const GroupLayout = require( '../lib/json-form/controls-codex/src/layouts/GroupLayout.vue' );
-const ChipStringsControl = require( '../lib/json-form/controls-codex/src/complex/ChipStringsControl.vue' );
+const App = ( await import( './App.vue' ) ).default;
+const GroupLayout = ( await import( '../lib/json-form/controls-codex/src/layouts/GroupLayout.vue' ) ).default;
+const ChipStringsControl = ( await import( '../lib/json-form/controls-codex/src/complex/ChipStringsControl.vue' ) ).default;
 const { rankRenderer, rendererProps, uiControlIs } = require( '../lib/json-form/index.js' );
 
 const SCHEMA = {

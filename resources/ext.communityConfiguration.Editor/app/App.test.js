@@ -1,8 +1,9 @@
-'use strict';
-jest.mock( './icons.json', () => ( {
+vi.mock( './icons.json', () => ( {
 	cdxIconLinkExternal: 'link external',
 } ), { virtual: true } );
-jest.mock( '../lib/icons.json', () => ( {} ), { virtual: true } );
+vi.mock( '../lib/icons.json', () => ( {
+	cdxIconInfoFilled: 'cdxIconInfoFilled',
+} ), { virtual: true } );
 const { mount } = require( '@vue/test-utils' );
 // FIXME the mock needs to be set before the require(App.vue)
 // statement, move the read of mw.config.get( 'wgFormattedNamespaces' )
@@ -61,8 +62,8 @@ global.mw.config.get.mockImplementation( ( key ) => {
 			throw new Error( 'Unkown key: ' + key );
 	}
 } );
-const App = require( './App.vue' );
-const { JsonForm } = require( '../lib/json-form/index.js' );
+const App = ( await import( './App.vue' ) ).default;
+const { JsonForm } = await import( '../lib/json-form/index.js' );
 const {
 	EditSummaryDialog,
 	EditorMessage,
@@ -101,7 +102,7 @@ describe( 'submit results', () => {
 			global: global.getGlobalAppMountingOptions(
 				{
 					WRITING_REPOSITORY: {
-						writeConfigurationData: jest.fn().mockResolvedValue( {} ),
+						writeConfigurationData: vi.fn().mockResolvedValue( {} ),
 					},
 				},
 			),
@@ -134,7 +135,7 @@ describe( 'submit results', () => {
 			global: global.getGlobalAppMountingOptions(
 				{
 					WRITING_REPOSITORY: {
-						writeConfigurationData: jest.fn().mockRejectedValue(
+						writeConfigurationData: vi.fn().mockRejectedValue(
 							[ errorCode, response ],
 						),
 					},
@@ -164,7 +165,7 @@ describe( 'submit results', () => {
 			global: global.getGlobalAppMountingOptions(
 				{
 					WRITING_REPOSITORY: {
-						writeConfigurationData: jest.fn().mockRejectedValue(
+						writeConfigurationData: vi.fn().mockRejectedValue(
 							[ errorCode, { xhr, textStatus, exception } ],
 						),
 					},
@@ -200,7 +201,7 @@ describe( 'submit results', () => {
 			global: global.getGlobalAppMountingOptions(
 				{
 					WRITING_REPOSITORY: {
-						writeConfigurationData: jest.fn().mockRejectedValue(
+						writeConfigurationData: vi.fn().mockRejectedValue(
 							[ 'protectednamespace-interface', response ],
 						),
 					},

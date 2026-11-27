@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ClientErrorMessage matches snapshot 1`] = `
+exports[`ClientErrorMessage > matches snapshot 1`] = `
 <transition-stub
   appear="true"
   css="true"

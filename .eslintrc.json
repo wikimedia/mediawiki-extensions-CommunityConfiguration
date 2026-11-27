@@ -52,26 +52,59 @@
 			"files": [
 				"**/*.test.js"
 			],
+			"parserOptions": {
+				"sourceType": "module",
+				"ecmaVersion": 2022
+			},
 			"env": {
 				"browser": true
 			},
 			"extends": [
-				"wikimedia/server",
-				"wikimedia/jest"
+				"wikimedia/server"
 			],
+			"globals": {
+				"afterAll": "readonly",
+				"afterEach": "readonly",
+				"beforeAll": "readonly",
+				"beforeEach": "readonly",
+				"describe": "readonly",
+				"expect": "readonly",
+				"it": "readonly",
+				"test": "readonly",
+				"vi": "readonly"
+			},
 			"rules": {
-				"template-curly-spacing": "off"
+				"template-curly-spacing": "off",
+				"es-x/no-dynamic-import": "off"
 			}
 		},
 		{
 			"files": [
-				"jest.config.js",
-				"jest.setup.js",
-				"jest.setupAfterEnv.js"
+				"vitest.config.mjs",
+				"vitest.setup.js"
 			],
-			"extends": [
-				"wikimedia/server"
-			]
+			"parserOptions": {
+				"sourceType": "module",
+				"ecmaVersion": 2022
+			},
+			"env": {
+				"es2022": true,
+				"node": true
+			},
+			"globals": {
+				"vi": "readonly"
+			}
+		},
+		{
+			"files": [
+				"vitest.config.mjs"
+			],
+			"rules": {
+				"compat/compat": "off",
+				"es-x/no-import-meta": "off",
+				"es-x/no-string-prototype-matchall": "off",
+				"n/no-unsupported-features/node-builtins": "off"
+			}
 		},
 		{
 			"files": [

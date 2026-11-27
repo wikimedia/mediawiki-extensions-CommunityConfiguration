@@ -1,11 +1,10 @@
-'use strict';
-const { loadCustomRenderers } = require( './customRenderers.js' );
+const { loadCustomRenderers } = await import( './customRenderers.js' );
 
 const LookupControl = { name: 'LookupControl' };
 
 describe( 'loadCustomRenderers', () => {
 	beforeEach( () => {
-		global.mw.loader.using = jest.fn().mockResolvedValue( undefined );
+		global.mw.loader.using = vi.fn().mockResolvedValue( undefined );
 		global.mw.log.warn.mockClear();
 	} );
 
@@ -17,7 +16,7 @@ describe( 'loadCustomRenderers', () => {
 	} );
 
 	it( 'loads each module once and makes a renderer of each control', async () => {
-		jest.doMock( 'ext.test.lookup', () => ( { LookupControl } ), { virtual: true } );
+		vi.doMock( 'ext.test.lookup', () => ( { LookupControl } ), { virtual: true } );
 
 		const renderers = await loadCustomRenderers( {
 			'Test.Lookup': { module: 'ext.test.lookup', component: 'LookupControl' },
@@ -30,7 +29,7 @@ describe( 'loadCustomRenderers', () => {
 	} );
 
 	it( 'gives the renderer a tester that matches its own control name only', async () => {
-		jest.doMock( 'ext.test.lookup', () => ( { LookupControl } ), { virtual: true } );
+		vi.doMock( 'ext.test.lookup', () => ( { LookupControl } ), { virtual: true } );
 
 		const [ { tester } ] = await loadCustomRenderers( {
 			'Test.Lookup': { module: 'ext.test.lookup', component: 'LookupControl' },
@@ -45,7 +44,7 @@ describe( 'loadCustomRenderers', () => {
 	it( 'skips a control whose module does not export the component', async () => {
 		// A module name of its own, because the module registry of Jest keeps the first mock of
 		// a name for the whole test file.
-		jest.doMock( 'ext.test.noexport', () => ( {} ), { virtual: true } );
+		vi.doMock( 'ext.test.noexport', () => ( {} ), { virtual: true } );
 
 		const renderers = await loadCustomRenderers( {
 			'Test.Lookup': { module: 'ext.test.noexport', component: 'LookupControl' },
@@ -56,7 +55,7 @@ describe( 'loadCustomRenderers', () => {
 	} );
 
 	it( 'still mounts the form when a module fails to load', async () => {
-		global.mw.loader.using = jest.fn().mockRejectedValue( new Error( 'network' ) );
+		global.mw.loader.using = vi.fn().mockRejectedValue( new Error( 'network' ) );
 
 		const renderers = await loadCustomRenderers( {
 			'Test.Lookup': { module: 'ext.test.lookup', component: 'LookupControl' },
