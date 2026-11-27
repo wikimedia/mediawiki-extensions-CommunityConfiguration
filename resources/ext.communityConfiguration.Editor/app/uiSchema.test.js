@@ -12,14 +12,6 @@ vi.mock( '../lib/icons.json', () => ( {
 
 const { mount } = require( '@vue/test-utils' );
 
-global.mw.config.get.mockImplementation( ( key ) => {
-	switch ( key ) {
-		case 'wgFormattedNamespaces':
-			return {};
-		default:
-			return null;
-	}
-} );
 function mwMessageMock( messages, key ) {
 	return {
 		exists: vi.fn( () => true ),
