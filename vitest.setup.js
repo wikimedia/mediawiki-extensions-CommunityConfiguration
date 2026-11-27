@@ -5,25 +5,6 @@ import failOnConsole from 'vitest-fail-on-console';
 
 failOnConsole();
 
-const Module = require( 'module' );
-const originalRequire = Module.prototype.require;
-const virtualModules = new Map();
-
-const originalDoMock = vi.doMock;
-vi.doMock = function ( id, factory, options ) {
-	if ( typeof factory === 'function' ) {
-		virtualModules.set( id, factory() );
-	}
-	return originalDoMock.call( vi, id, factory, options );
-};
-
-Module.prototype.require = function ( id ) {
-	if ( virtualModules.has( id ) ) {
-		return virtualModules.get( id );
-	}
-	return originalRequire.apply( this, arguments );
-};
-
 function MWMessageMock() {}
 MWMessageMock.prototype.exists = vi.fn();
 

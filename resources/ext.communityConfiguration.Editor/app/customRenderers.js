@@ -31,13 +31,14 @@ function loadCustomRenderers( controls ) {
 
 	const modules = [ ...new Set( names.map( ( name ) => controls[ name ].module ) ) ];
 
+	// Use the require function that mw.loader.using() gives. A test can replace it, which is
+	// not possible for a require() of a name that is not literal.
 	return mw.loader.using( modules )
-		.then( () => names.reduce( ( renderers, name ) => {
+		.then( ( requireModule ) => names.reduce( ( renderers, name ) => {
 			const { module, component } = controls[ name ];
 			// The module name comes from the control registry on the server, which only keeps a
 			// module that ResourceLoader has registered, so it is not free text.
-			// eslint-disable-next-line security/detect-non-literal-require
-			const renderer = require( module )[ component ];
+			const renderer = requireModule( module )[ component ];
 			if ( !renderer ) {
 				mw.log.warn(
 					`json-form: the module ${module} does not export ${component}, ` +
