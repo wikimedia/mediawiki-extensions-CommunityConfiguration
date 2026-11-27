@@ -1,5 +1,6 @@
+'use strict';
 const { mount } = require( '@vue/test-utils' );
-const PageTitleControl = ( await import( './PageTitleControl.vue' ) ).default;
+const PageTitleControl = require( './PageTitleControl.vue' );
 const { ref, reactive } = require( 'vue' );
 
 // TODO: move to vitest.setup.js

@@ -1,6 +1,8 @@
+'use strict';
+
 const { mount } = require( '@vue/test-utils' );
 const { ref, reactive } = require( 'vue' );
-const MultiselectEnumControl = ( await import( './MultiselectEnumControl.vue' ) ).default;
+const MultiselectEnumControl = require( './MultiselectEnumControl.vue' );
 
 function getMountOptions( multiselectSubSchema, data ) {
 	const uischema = {

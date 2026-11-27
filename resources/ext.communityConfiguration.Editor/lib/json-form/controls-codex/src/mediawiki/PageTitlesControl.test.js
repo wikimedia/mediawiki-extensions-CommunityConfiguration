@@ -1,5 +1,6 @@
+'use strict';
 const { mount } = require( '@vue/test-utils' );
-const PageTitlesControl = ( await import( './PageTitlesControl.vue' ) ).default;
+const PageTitlesControl = require( './PageTitlesControl.vue' );
 const { ref, reactive } = require( 'vue' );
 
 // TODO: DRY this up, it is repeated in multiple tests.

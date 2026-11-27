@@ -1,4 +1,5 @@
-const { MwForeignApi } = await import( './api.js' );
+'use strict';
+const { MwForeignApi } = require( './api.js' );
 
 describe( 'MwForeignApi searchCommons', () => {
 	it( 'handle missing API URL error', async () => {

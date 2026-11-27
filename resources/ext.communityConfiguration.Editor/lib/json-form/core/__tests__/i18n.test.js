@@ -1,3 +1,4 @@
+'use strict';
 const { getControlTextProps, getLabelsChain } = require( '../i18n.js' );
 const TEST_DATA = [
 	{

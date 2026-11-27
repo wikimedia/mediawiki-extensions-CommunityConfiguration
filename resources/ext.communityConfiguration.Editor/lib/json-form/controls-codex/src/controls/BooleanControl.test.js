@@ -1,5 +1,8 @@
+'use strict';
 const { mount } = require( '@vue/test-utils' );
 const { ref } = require( 'vue' );
+const BooleanControl = require( './BooleanControl.vue' );
+const { CdxCheckbox, CdxField } = require( '@wikimedia/codex' );
 
 function mwMessageFake( textReturnValue ) {
 	return {
@@ -7,9 +10,6 @@ function mwMessageFake( textReturnValue ) {
 		text: vi.fn( () => textReturnValue ),
 	};
 }
-
-const BooleanControl = ( await import( './BooleanControl.vue' ) ).default;
-const { CdxCheckbox, CdxField } = require( '@wikimedia/codex' );
 
 describe( 'BooleanControl', () => {
 

@@ -1,12 +1,7 @@
-vi.mock( './icons.json', () => ( {
-	cdxIconLinkExternal: 'link external',
-} ), { virtual: true } );
-vi.mock( '../lib/icons.json', () => ( {
-	cdxIconInfoFilled: 'cdxIconInfoFilled',
-} ), { virtual: true } );
+'use strict';
 const { mount } = require( '@vue/test-utils' );
-const App = ( await import( './App.vue' ) ).default;
-const { JsonForm } = await import( '../lib/json-form/index.js' );
+const App = require( './App.vue' );
+const { JsonForm } = require( '../lib/json-form/index.js' );
 const {
 	EditSummaryDialog,
 	EditorMessage,

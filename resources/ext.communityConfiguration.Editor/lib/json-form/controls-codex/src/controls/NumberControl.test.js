@@ -1,6 +1,8 @@
+'use strict';
+
 const { mount } = require( '@vue/test-utils' );
 const { ref, reactive } = require( 'vue' );
-const NumberControl = ( await import( './NumberControl.vue' ) ).default;
+const NumberControl = require( './NumberControl.vue' );
 
 function getMountOptions( subSchemaOverrides = {}, data = null ) {
 	const uischema = {

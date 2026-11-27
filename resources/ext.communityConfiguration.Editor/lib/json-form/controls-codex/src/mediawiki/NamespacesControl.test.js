@@ -1,5 +1,6 @@
+'use strict';
 const { mount } = require( '@vue/test-utils' );
-const NamespacesControl = ( await import( './NamespacesControl.vue' ) ).default;
+const NamespacesControl = require( './NamespacesControl.vue' );
 const { ref, reactive } = require( 'vue' );
 
 // TODO: DRY this up, it is repeated in multiple tests.

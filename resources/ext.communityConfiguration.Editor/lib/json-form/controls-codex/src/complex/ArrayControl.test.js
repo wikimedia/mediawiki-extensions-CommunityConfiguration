@@ -1,9 +1,10 @@
+'use strict';
 const { mount } = require( '@vue/test-utils' );
 const { ref, reactive } = require( 'vue' );
-vi.mock( '../../../../icons.json', () => ( {
-	cdxIconAdd: 'cdxIconAdd',
-	cdxIconTrash: 'cdxIconTrash',
-} ), { virtual: true } );
+const ArrayControl = require( './ArrayControl.vue' );
+const ObjectControl = require( './ObjectControl.vue' );
+const StringControl = require( '../controls/StringControl.vue' );
+const { CdxTextInput } = require( '@wikimedia/codex' );
 
 function mwMessageFake( textReturnValue ) {
 	return {
@@ -14,10 +15,6 @@ function mwMessageFake( textReturnValue ) {
 global.mw.Message = mwMessageFake;
 
 const ArrayFieldName = 'ExampleArraySchema';
-const ArrayControl = ( await import( './ArrayControl.vue' ) ).default;
-const ObjectControl = ( await import( './ObjectControl.vue' ) ).default;
-const StringControl = ( await import( '../controls/StringControl.vue' ) ).default;
-const { CdxTextInput } = require( '@wikimedia/codex' );
 
 function getMountOptions( configDataObject = null, schema = null ) {
 	const uischema = {

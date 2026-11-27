@@ -1,4 +1,5 @@
-const { loadCustomRenderers } = await import( './customRenderers.js' );
+'use strict';
+const { loadCustomRenderers } = require( './customRenderers.js' );
 
 const LookupControl = { name: 'LookupControl' };
 

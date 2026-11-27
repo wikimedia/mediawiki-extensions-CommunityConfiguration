@@ -1,5 +1,8 @@
+'use strict';
 const { mount } = require( '@vue/test-utils' );
 const { ref } = require( 'vue' );
+const EnumControl = require( './EnumControl.vue' );
+const { CdxRadio, CdxField } = require( '@wikimedia/codex' );
 
 function mwMessageFake( textReturnValue ) {
 	return {
@@ -7,9 +10,6 @@ function mwMessageFake( textReturnValue ) {
 		text: vi.fn( () => textReturnValue ),
 	};
 }
-
-const EnumControl = ( await import( './EnumControl.vue' ) ).default;
-const { CdxRadio, CdxField } = require( '@wikimedia/codex' );
 
 const EnumFieldName = 'TestElementSelector';
 const labelText = 'localized title text for the section containing the enum';

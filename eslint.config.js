@@ -66,8 +66,7 @@ module.exports = defineConfig( [
 		files: [ '**/*.test.js' ],
 		extends: [ wikimedia( 'server' ) ],
 		languageOptions: {
-			ecmaVersion: 2022,
-			sourceType: 'module',
+			sourceType: 'commonjs',
 			globals: {
 				// From `env: { browser: true }`
 				...globals.browser,
@@ -83,8 +82,8 @@ module.exports = defineConfig( [
 			},
 		},
 		rules: {
+			'n/global-require': 'error',
 			'template-curly-spacing': 'off',
-			'es-x/no-dynamic-import': 'off',
 		},
 	},
 	{

@@ -1,3 +1,4 @@
+'use strict';
 const { buildUISchema } = require( '../uischema.js' );
 const testJsonSchema = require( './test-json-schema.json' );
 const editorConfig = {
