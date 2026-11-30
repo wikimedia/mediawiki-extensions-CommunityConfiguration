@@ -59,7 +59,6 @@ function fakeMessageRendering( key, ...params ) {
 	return key + ': ' + params.join( ', ' );
 }
 
-// eslint-disable-next-line jsdoc/require-param
 /**
  * simplified version of core's i18n-html directive
  */
@@ -84,7 +83,6 @@ function fakeRenderI18nHtml( el, binding ) {
 	el.innerHTML = message;
 }
 
-// eslint-disable-next-line jsdoc/require-returns,jsdoc/require-param
 /**
  * this provides defaults only for the functionality by mediawiki
  */
@@ -115,7 +113,6 @@ global.getGlobalMediaWikiMountingOptions = function ( provide = {}, directives =
 	};
 };
 
-// eslint-disable-next-line jsdoc/require-returns,jsdoc/require-param
 /**
  * this provides defaults for the data and functionality provided both in init.js and by mediawiki
  */
