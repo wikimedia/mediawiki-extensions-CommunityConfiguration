@@ -224,6 +224,9 @@ export default defineConfig( {
 
 	test: {
 		environment: 'jsdom',
+		// Run each test file in a VM context. Each file keeps its own globals and modules, but
+		// the worker creates the jsdom environment only one time.
+		pool: 'vmThreads',
 		globals: true,
 		clearMocks: true,
 		include: [
