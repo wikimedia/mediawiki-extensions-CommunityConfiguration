@@ -54,18 +54,14 @@ class CommunityConfigurationChangedEventTest extends MediaWikiIntegrationTestCas
 			$this->markTestSkipped( 'NS_MAIN is non-wikitext, skipping.' );
 		}
 
-		$authority = $this->getTestSysop()->getAuthority();
-
 		// editing a regular page should NOT fire the CC event
 		$this->expectDomainEvent( CommunityConfigurationChangedEvent::TYPE, 0 );
-		$this->editPage( 'Sandbox', 'foo 123', $authority );
+		$this->editPage( 'Sandbox', 'foo 123' );
 	}
 
 	public function testNoDomainEventOnManualEdit() {
-		$authority = $this->getTestSysop()->getAuthority();
-
 		// manually editing the CC page should NOT fire any event
 		$this->expectDomainEvent( CommunityConfigurationChangedEvent::TYPE, 0 );
-		$this->editPage( 'MediaWiki:Foo.json', '{}', $authority );
+		$this->editPage( 'MediaWiki:Foo.json', '{}' );
 	}
 }
