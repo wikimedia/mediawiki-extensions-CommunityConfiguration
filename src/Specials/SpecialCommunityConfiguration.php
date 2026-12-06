@@ -26,6 +26,11 @@ class SpecialCommunityConfiguration extends SpecialPage {
 		$this->providerFactory = $providerFactory;
 	}
 
+	/** @inheritDoc */
+	public function doesWrites() {
+		return true;
+	}
+
 	/**
 	 * @param string|null $subPage
 	 * @return void

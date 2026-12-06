@@ -193,4 +193,8 @@ class SpecialCommunityConfigurationTest extends SpecialPageTestBase {
 			) ) ) )
 		);
 	}
+
+	public function testDoesWrites() {
+		$this->assertTrue( $this->newSpecialPage()->doesWrites() );
+	}
 }
