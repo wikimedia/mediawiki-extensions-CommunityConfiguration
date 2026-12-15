@@ -58,6 +58,26 @@ describe( 'submit results', () => {
 		expect( wrapper.getComponent( EditorMessage ).props( 'status' ) ).toBe( 'success' );
 	} );
 
+	it( 'fires a hook with the provider ID if submitting was successful', async () => {
+		const fire = vi.fn();
+		mw.hook.mockReturnValueOnce( { fire } );
+		const wrapper = mount( App, {
+			global: global.getGlobalAppMountingOptions(
+				{
+					WRITING_REPOSITORY: {
+						writeConfigurationData: vi.fn().mockResolvedValue( {} ),
+					},
+				},
+			),
+		} );
+
+		await wrapper.getComponent( EditSummaryDialog ).vm.$emit( 'primary' );
+		await wrapper.vm.$nextTick();
+
+		expect( mw.hook ).toHaveBeenCalledWith( 'communityConfiguration.save.complete' );
+		expect( fire ).toHaveBeenCalledWith( 'SomeProvider' );
+	} );
+
 	it( 'shows a generic error if there is an internal server error', async () => {
 		const errorCode = 'internal_api_error_RuntimeException';
 		const htmlErrorMessage = '[183c02467dd6df6e8690dc68] Exception caught: Did not work';
@@ -97,6 +117,7 @@ describe( 'submit results', () => {
 		expect( wrapper.html() ).toContain( trace );
 		// TODO: assert feedback URL?
 		expect( wrapper.getComponent( EditorMessage ).props( 'status' ) ).toBe( 'error' );
+		expect( mw.hook ).not.toHaveBeenCalled();
 	} );
 
 	it( 'shows a generic error if there is no network', async () => {

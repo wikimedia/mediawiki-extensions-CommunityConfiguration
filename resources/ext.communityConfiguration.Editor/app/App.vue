@@ -190,6 +190,9 @@ module.exports = exports = {
 				isLoading.value = false;
 				submitOutcome.value = { success: true };
 				resetForm();
+				// The form stays open after a save, so a control that tells stored values from
+				// new ones needs to know that its current value is now stored.
+				mw.hook( 'communityConfiguration.save.complete' ).fire( providerId );
 			} ).catch( ( [ errorCode, response ] ) => {
 				isLoading.value = false;
 				submitOutcome.value = { error: { code: errorCode, response } };

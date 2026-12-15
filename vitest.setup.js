@@ -20,6 +20,11 @@ const mw = {
 	loader: {
 		using: vi.fn().mockResolvedValue( undefined ),
 	},
+	hook: vi.fn( () => ( {
+		add: vi.fn(),
+		remove: vi.fn(),
+		fire: vi.fn(),
+	} ) ),
 	Message: MWMessageMock,
 	user: {
 		getId: vi.fn(),
