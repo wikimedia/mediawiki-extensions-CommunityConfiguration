@@ -35,6 +35,7 @@
 	"communityconfiguration-invalid-stored-config-error-details-headline": "Detalles del error",
 	"communityconfiguration-schema-validation-error": "$2. Key: $1",
 	"communityconfiguration-invalid-schema-version": "Versión no válida $1. Esquema actual es $2.",
+	"communityconfiguration-malformed-schema-version": "Versión de esquema no válida: $1. La versión debe ser una cadena con el formato 1.0.0.",
 	"communityconfiguration-providers-list-title": "Funcionalidades",
 	"communityconfiguration-provider-not-found": "Proveedor $1 no encontrado",
 	"communityconfigurationeditor": "Edición de «$1»",
