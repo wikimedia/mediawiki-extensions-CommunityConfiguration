@@ -4,7 +4,6 @@ declare( strict_types = 1 );
 
 namespace MediaWiki\Extension\CommunityConfiguration\Tests;
 
-use HamcrestPHPUnitIntegration;
 use MediaWiki\Context\DerivativeContext;
 use MediaWiki\Context\IContextSource;
 use MediaWiki\Context\RequestContext;
@@ -21,8 +20,6 @@ use Psr\Log\LoggerInterface;
  * @group Database
  */
 class GenericFormEditorCapabilityTest extends MediaWikiIntegrationTestCase {
-	use HamcrestPHPUnitIntegration;
-
 	private const PROVIDER_ID = 'CommunityFeatureOverrides';
 	private const CONFIG_PAGE_TITLE = 'MediaWiki:CommunityFeatureOverrides.json';
 
@@ -78,12 +75,10 @@ class GenericFormEditorCapabilityTest extends MediaWikiIntegrationTestCase {
 			'(communityconfigurationeditor: (communityconfiguration-communityfeatureoverrides-title))',
 			$output->getPageTitle()
 		);
-		$this->assertThatHamcrest(
-			'Shows the anchor to load the vue editor',
+		$this->assertStringContainsString(
+			'<div id="ext-communityConfiguration-app-root"></div>',
 			$output->getHTML(),
-			is( htmlPiece( havingChild(
-				tagMatchingOutline( '<div id="ext-communityConfiguration-app-root"></div>' )
-			) ) )
+			'Shows the anchor to load the vue editor'
 		);
 		$jsConfigVars = $output->getJsConfigVars()['communityConfigurationData'];
 		$this->assertSame( self::PROVIDER_ID, $jsConfigVars['providerId'] );
@@ -132,12 +127,10 @@ class GenericFormEditorCapabilityTest extends MediaWikiIntegrationTestCase {
 		);
 
 		$output = $testContext->getOutput();
-		$this->assertThatHamcrest(
-			'Shows the anchor to load the vue editor',
+		$this->assertStringContainsString(
+			'<div id="ext-communityConfiguration-app-root"></div>',
 			$output->getHTML(),
-			is( htmlPiece( havingChild(
-				tagMatchingOutline( '<div id="ext-communityConfiguration-app-root"></div>' )
-			) ) )
+			'Shows the anchor to load the vue editor'
 		);
 		$jsConfigVars = $output->getJsConfigVars()['communityConfigurationData'];
 		$this->assertEquals( (object)[
@@ -166,12 +159,10 @@ class GenericFormEditorCapabilityTest extends MediaWikiIntegrationTestCase {
 
 		$output = $testContext->getOutput();
 		$html = $output->getHTML();
-		$this->assertThatHamcrest(
-			'Shows an error response',
+		$this->assertStringContainsString(
+			'<h2>(communityconfiguration-invalid-stored-config-error-details-headline)</h2>',
 			$html,
-			is( htmlPiece( havingChild( both( withTagName( 'h2' ) )->andAlso(
-				havingTextContents( '(communityconfiguration-invalid-stored-config-error-details-headline)' )
-			) ) ) )
+			'Shows an error response'
 		);
 	}
 

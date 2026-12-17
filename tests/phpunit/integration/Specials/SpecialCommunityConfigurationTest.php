@@ -5,7 +5,6 @@ declare( strict_types = 1 );
 namespace MediaWiki\Extension\CommunityConfiguration\Tests;
 
 use Generator;
-use HamcrestPHPUnitIntegration;
 use MediaWiki\Extension\CommunityConfiguration\CommunityConfigurationServices;
 use MediaWiki\Extension\CommunityConfiguration\Specials\SpecialCommunityConfiguration;
 use MediaWiki\Tests\Specials\SpecialPageTestBase;
@@ -16,8 +15,6 @@ use MediaWiki\Tests\Specials\SpecialPageTestBase;
  * @group Database
  */
 class SpecialCommunityConfigurationTest extends SpecialPageTestBase {
-	use HamcrestPHPUnitIntegration;
-
 	private const PROVIDER_ID = 'CommunityFeatureOverrides';
 	private const SKIPPED_PROVIDER_ID = 'CommunityFeatureData';
 	private const NO_VALIDATION_PROVIDER_ID = 'NoValidationData';
@@ -125,18 +122,15 @@ class SpecialCommunityConfigurationTest extends SpecialPageTestBase {
 				$providerId . '/' . $subpage
 		);
 
-		$this->assertThatHamcrest(
-			"Shows the summary message",
+		$this->assertStringContainsString(
+			"<p>(communityconfiguration-summary)\n</p>",
 			$output,
-			is( htmlPiece( havingChild( both( withTagName( 'p' ) )
-				->andAlso( havingTextContents( equalToIgnoringWhiteSpace( '(communityconfiguration-summary)' ) ) ) ) ) )
+			"Shows the summary message"
 		);
-		$this->assertThatHamcrest(
-			'Shows the anchor to load the vue editor',
+		$this->assertStringContainsString(
+			'<div id="ext-communityConfiguration-app-root"></div>',
 			$output,
-			is( htmlPiece( havingChild(
-				tagMatchingOutline( '<div id="ext-communityConfiguration-app-root"></div>' )
-			) ) )
+			'Shows the anchor to load the vue editor'
 		);
 	}
 
@@ -147,12 +141,10 @@ class SpecialCommunityConfigurationTest extends SpecialPageTestBase {
 			if ( $providerId === self::SKIPPED_PROVIDER_ID ) {
 				continue;
 			}
-			$this->assertThatHamcrest(
-				'Shows the box for the normal provider',
+			$this->assertMatchesRegularExpression(
+				'/<a [^>]+>\(communityconfiguration-' . preg_quote( strtolower( $providerId ) ) . '-title\)<\/a>/',
 				$output,
-				is( htmlPiece( havingChild( both( withTagName( 'a' ) )->andAlso(
-					havingTextContents( '(communityconfiguration-' . strtolower( $providerId ) . '-title)' )
-				) ) ) )
+				'Shows the box for the normal provider'
 			);
 		}
 
@@ -173,24 +165,20 @@ class SpecialCommunityConfigurationTest extends SpecialPageTestBase {
 	public function testSkippedProviderNotFoundError() {
 		[ $output ] = $this->executeSpecialPage( self::SKIPPED_PROVIDER_ID );
 
-		$this->assertThatHamcrest(
-			'Shows error message when trying to access a skipped provider',
+		$this->assertStringContainsString(
+			'<p class="error">(communityconfiguration-provider-not-found: ' . self::SKIPPED_PROVIDER_ID . ')</p>',
 			$output,
-			is( htmlPiece( havingChild( both( withTagName( 'p' ) )->andAlso(
-				havingTextContents( '(communityconfiguration-provider-not-found: ' . self::SKIPPED_PROVIDER_ID . ')' )
-			) ) ) )
+			'Shows error message when trying to access a skipped provider'
 		);
 	}
 
 	public function testProviderNotFoundError() {
 		[ $output ] = $this->executeSpecialPage( 'NotExistingProvider' );
 
-		$this->assertThatHamcrest(
-			'Shows error message when trying to access a non-existing provider',
+		$this->assertStringContainsString(
+			'<p class="error">(communityconfiguration-provider-not-found: NotExistingProvider)</p>',
 			$output,
-			is( htmlPiece( havingChild( both( withTagName( 'p' ) )->andAlso(
-				havingTextContents( '(communityconfiguration-provider-not-found: NotExistingProvider)' )
-			) ) ) )
+			'Shows error message when trying to access a non-existing provider'
 		);
 	}
 }
