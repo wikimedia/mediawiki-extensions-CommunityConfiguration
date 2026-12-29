@@ -86,17 +86,19 @@ abstract class AbstractJsonStore extends AbstractStore {
 	}
 
 	private function loadFromWanCache(): StatusValue {
-		return $this->cache->getWithSetCallback(
-			$this->makeCacheKey(),
-			ExpirationAwareness::TTL_DAY,
-			function ( $oldValue, &$ttl ) {
-				$result = $this->fetchJsonBlob();
-				if ( !$result->isOK() ) {
-					// error should not be cached
-					$ttl = ExpirationAwareness::TTL_UNCACHEABLE;
-				}
-				return $result;
+		$callback = function ( $oldValue, &$ttl ) {
+			$result = $this->fetchJsonBlob();
+			if ( !$result->isOK() ) {
+				// error should not be cached
+				$ttl = ExpirationAwareness::TTL_UNCACHEABLE;
 			}
-		);
+			return $result;
+		};
+
+		return $this->cache->buildGetWithSetCallback()
+			->rawKey( $this->makeCacheKey() )
+			->keepForADay()
+			->callback( $callback )
+			->fetch();
 	}
 }
